@@ -4,23 +4,23 @@ Analysis of the single cell level feature data was performed automatically with 
 
 ## A.	Classification of dead versus cells based on LDR signal intensity
 1.	LDR intensity values were log transformed [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L54)
-2.	A kerned density estimate smoothing function was applied to the log transformed data (`seabon.kdeplot`).
-3.	Using the additive inverse of the smoothened data, the peak of the signal was identified. (`scipy.signal.find_peaks`). The corresponding location of the peak on the x-axis corresponded to the LDR intensity cutoff above which cells were considered LDR positive.
-4.	Based on empirical data, any peaks at log<sub>10</sub>LDR < 1.2 were excluded as erroneous peak detections
+2.	A kerned density estimate smoothing function was applied to the log transformed data (`seabon.kdeplot`)[code](https://github.com/datarail/DrugResponse/blob/master/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L40)
+3.	Using the additive inverse of the smoothened data, the peak of the signal was identified. (`scipy.signal.find_peaks`). The corresponding location of the peak on the x-axis corresponded to the LDR intensity cutoff above which cells were considered LDR positive. [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L42)
+4.	Based on empirical data, any peaks at log<sub>10</sub>LDR < 1.2 were excluded as erroneous peak detections [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L45)
 
 ## B.	Classification of cells with normal DNA content 
-1.	DNA content values were log transformed
-2.	Cells identified as LDR positive in step A were excluded (dead cells)  and a kernel density smoothing function was applied to log-transformed data.
-3.	A peak finding algorithm was applied to identify all peaks that had a minimal amplitude/height of greater than 10% of maximum
-4.	If only 2 peaks were detected, the minimum of their corresponding x-axis locations (i.e. DNA content) was defined as the approximate G1 peak location. The maximum was defined as the G2 peak location.
+1.	DNA content values were log transformed [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L54)
+2.	Cells identified as LDR positive in step A were excluded (dead cells)  and a kernel density smoothing function was applied to log-transformed data.[code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L255)
+3.	A peak finding algorithm was applied to identify all peaks that had a minimal amplitude/height of greater than 10% of maximum 
+4.	If only 2 peaks were detected, the minimum of their corresponding x-axis locations (i.e. DNA content) was defined as the approximate G1 peak location. The maximum was defined as the G2 peak location. [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L82)
 5.	If more than 2 peaks were identified, the peak with the most surrounding DNA density was chosen as the G1 peak location.
-6.	To find the location of the G2 peak, the cells with DNA content <= G1 peak location were excluded and the remaining signal was used to identify the local maxima as corresponding to the G1 peak
-7.	Based on empirical assessment, the inner and outer boundaries or gates were applied as follows:
+6.	To find the location of the G2 peak, the cells with DNA content <= G1 peak location were excluded and the remaining signal was used to identify the local maxima as corresponding to the G1 peak [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L126)
+7.	Based on empirical assessment, the inner and outer boundaries or gates were applied [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L264) as follows: 
 inner left gate: G1 location – 0.9 * (G1 location – G2 location)
 inner right gate: G2 location + 1.3 * (G1 location – G2 location)
 outer left gate: G1 location – 1.5* (G1 location – G2 location)
 outer right gate: G2 location + 2.2 * (G1 location – G2 location)
-8.	Cells within the inner gates were defined as having normal DNA content. Cells with DNA content between inner and outer left gate are subG1, cells with DNA content beyond inner right are defined as beyond G2. Cells with ldr positive status or with DNA content below inner left gate are defined as dead cells.
+8.	Cells within the inner gates were defined as having normal DNA content. Cells with DNA content between inner and outer left gate are subG1, cells with DNA content beyond inner right are defined as beyond G2. Cells with ldr positive status or with DNA content below inner left gate are defined as dead cells [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L280)
 
 ## C.	Classification of cells with high EdU as S-phase cells
 1.	EdU intensity values were log transformed
