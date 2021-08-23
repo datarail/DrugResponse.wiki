@@ -8,6 +8,8 @@ Analysis of the single cell level feature data was performed automatically with 
 3.	Using the additive inverse of the smoothened data, the peak of the signal was identified. (`scipy.signal.find_peaks`). The corresponding location of the peak on the x-axis corresponded to the LDR intensity cutoff above which cells were considered LDR positive. [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L42)
 4.	Based on empirical data, any peaks at log<sub>10</sub>LDR < 1.2 were excluded as erroneous peak detections [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L45)
 
+
+
 ## B.	Classification of cells with normal DNA content 
 1.	DNA content values were log transformed [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L54)
 2.	Cells identified as LDR positive in step A were excluded (dead cells)  and a kernel density smoothing function was applied to log-transformed data.[code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L255)
