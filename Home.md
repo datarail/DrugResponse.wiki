@@ -1,4 +1,4 @@
-# Computational protocol for gating single cell Deep Dye Drop data
+# Computational protocol for automated gating of single cell Deep Dye Drop data
 
 Analysis of the single cell level feature data was performed automatically with custom scripts Thresholds for cell death, G1, G2, S, and M-phase cells based on LDR, DNA content, EdU, and pH3 were set based on the heuristics described below
 
