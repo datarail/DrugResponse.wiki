@@ -2,7 +2,7 @@
 
 Analysis of the single cell level feature data was performed automatically with custom scripts Thresholds for cell death, G1, G2, S, and M-phase cells based on LDR, DNA content, EdU, and pH3 were set based on the heuristics described below
 
-## A.	Classification of dead versus cells based on LDR signal intensity
+## A.	Classification of dead versus live cells based on LDR signal intensity
 1.	LDR intensity values were log transformed [[code]](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L54)
 2.	A kerned density estimate smoothing function was applied to the log transformed data (`seabon.kdeplot`)[[code]](https://github.com/datarail/DrugResponse/blob/master/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L40)
 3.	Using the additive inverse of the smoothened data, the peak of the signal was identified. (`scipy.signal.find_peaks`). The corresponding location of the peak on the x-axis corresponded to the LDR intensity cutoff above which cells were considered LDR positive. [[code]](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L42)
