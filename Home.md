@@ -18,14 +18,14 @@ Analysis of the single cell level feature data was performed automatically with 
 * d)	If only 2 peaks were detected, the minimum of their corresponding x-axis locations (i.e. DNA content) was defined as the approximate G1 peak location. The maximum was defined as the G2 peak location. [[code]](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L82)
 * e)	If more than 2 peaks were identified, the peak with the most surrounding DNA density was chosen as the G1 peak location (G1<sub>loc</sub>).
 * f)	To find the location of the G2 peak, the cells with DNA content <= G1 peak location were excluded and the remaining signal was used to identify the local maxima as corresponding to the G1 peak (G2<sub>loc</sub>)[[code]](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L126)
-* g)	Based on empirical assessment, the inner and outer boundaries or gates (dg1 to dg 4) were applied [[code]](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L264) as follows:
+* g)	Based on empirical assessment, the inner and outer boundaries or gates (dg<sub>1</sub> to dg<sub>4</sub>) were applied [[code]](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L264) as follows:
 <p style="margin-left: 200px">
 dg<sub>1</sub> = G1<sub>loc</sub> – 1.5 * (G1<sub>loc</sub>  – G2<sub>loc</sub>) <br>
 dg<sub>2</sub> = G1<sub>loc</sub>  – 0.9 * (G1<sub>loc</sub>  – G2<sub>loc</sub> ) <br>
 dg<sub>3</sub> = G2<sub>loc</sub>  + 1.3 * (G1<sub>loc</sub>  – G2<sub>loc</sub> ) <br>
 dg<sub>4</sub> = G2<sub>loc</sub>  + 2.2 * (G1<sub>loc</sub>  – G2<sub>loc</sub>) <br></p>
 
-* h)	Cells within the inner gates (dg2 < DNA content < dg3) were defined as having normal DNA content. Cells with DNA content between inner and outer left gate are subG1 (dg1 < DNA content < dg2) , cells with DNA content beyond inner right are defined as beyond G2 (DNA content > dg3). Cells with LDR positive status or with DNA content below inner left gate (DNA content < dg1) are defined as dead cells [[code]](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L280)
+* h)	Cells within the inner gates (dg<sub>2</sub> < DNA content < dg<sub>3</sub>) were defined as having normal DNA content. Cells with DNA content between inner and outer left gate are subG1 (dg<sub>1</sub> < DNA content < dg<sub>2</sub>) , cells with DNA content beyond inner right are defined as beyond G2 (DNA content > dg<sub>3</sub>). Cells with LDR positive status or with DNA content below inner left gate (DNA content < dg<sub>1</sub>) are defined as dead cells [[code]](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L280)
 
 ## 3.	Classification of cells with high EdU as S-phase cells [[code]](https://github.com/datarail/DrugResponse/blob/da03b5e14f25021e250ea462d1cd98a9a609911f/python/cell_cycle_gating/cellcycle_phases.py#L24)
 
