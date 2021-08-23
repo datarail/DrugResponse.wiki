@@ -6,7 +6,7 @@ Analysis of the single cell level feature data was performed automatically with 
 1.	LDR intensity values were log transformed [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L54)
 2.	A kerned density estimate smoothing function was applied to the log transformed data (`seabon.kdeplot`).
 3.	Using the additive inverse of the smoothened data, the peak of the signal was identified. (`scipy.signal.find_peaks`). The corresponding location of the peak on the x-axis corresponded to the LDR intensity cutoff above which cells were considered LDR positive.
-4.	Based on empirical data, any peaks at log10LDR < 1.2 were excluded as erroneous peak detections
+4.	Based on empirical data, any peaks at log<sub>10</sub>LDR < 1.2 were excluded as erroneous peak detections
 
 ## B.	Classification of cells with normal DNA content 
 1.	DNA content values were log transformed
@@ -34,7 +34,7 @@ outer right gate: G2 location + 2.2 * (G1 location – G2 location)
 4.	The regional maximas were used to define a set of candidate peaks for G1, S, and G2 phases.
 5.	Using the individual signal intensity values from EdU and DNA content, the position of G1, S, and G2 peaks were identified using scipy’s peak detection algorithm on the smoothed log values. In the event of multiple peaks identified, the peak which overlapped with the candidate peaks identified in step 4 was selected as the most likely position of the G1, S and G2 foci. 
 
-## E.	Classification of cells in S, G2, an S phase
+## E.	Classification of cells in G1, G2, an S phase
 1.	Cells with EdU content above EdU cutoff were categorized as being in the S-phase
 2.	The remaining cells were carried forward for further classification in G1/G2 phase
 3.	A normal distribution was fit to all cells within the local neighborhood of G1 location (identified in Step D). The boundary between G1 and S phase dropout/G2 cells was defined as the 99% significance interval of the standard distribution computed from the no.
