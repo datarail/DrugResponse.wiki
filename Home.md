@@ -1,6 +1,6 @@
 # Computational protocol for gating single cell Deep Dye drop data
 
-Analysis of the single cell level feature data was performed automatically with custom scripts Thresholds for cell death, G1, G2, S, and M-phase cells based on LDR, DNA content, EdU, and pH4 were set based on the heuristics described below
+Analysis of the single cell level feature data was performed automatically with custom scripts Thresholds for cell death, G1, G2, S, and M-phase cells based on LDR, DNA content, EdU, and pH3 were set based on the heuristics described below
 
 ## A.	Classification of dead versus cells based on LDR signal intensity
 1.	LDR intensity values were log transformed [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L54)
@@ -8,6 +8,7 @@ Analysis of the single cell level feature data was performed automatically with 
 3.	Using the additive inverse of the smoothened data, the peak of the signal was identified. (`scipy.signal.find_peaks`). The corresponding location of the peak on the x-axis corresponded to the LDR intensity cutoff above which cells were considered LDR positive. [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L42)
 4.	Based on empirical data, any peaks at log<sub>10</sub>LDR < 1.2 were excluded as erroneous peak detections [code](https://github.com/datarail/DrugResponse/blob/399c25da761196cf6cc435c1aeaeeb74d917d2d1/python/cell_cycle_gating/dead_cell_filter_ldrint.py#L45)
 
+<img src="https://github.com/datarail/DrugResponse/blob/master/python/Screen%20Shot%202021-08-23%20at%204.13.22%20PM.png" width="800" height="500" class="center">
 
 
 ## B.	Classification of cells with normal DNA content 
@@ -38,6 +39,8 @@ dg<sub>4</sub> = G2<sub>loc</sub>  + 2.2 * (G1<sub>loc</sub>  – G2<sub>loc</su
 4.	The regional maximas were used to define a set of candidate peaks for G1, S, and G2 phases.
 5.	Using the individual signal intensity values from EdU and DNA content, the position of G1, S, and G2 peaks were identified using scipy’s peak detection algorithm on the smoothed log values. In the event of multiple peaks identified, the peak which overlapped with the candidate peaks identified in step 4 was selected as the most likely position of the G1, S and G2 foci. 
 
+<img src="https://github.com/datarail/DrugResponse/blob/master/python/Screen%20Shot%202021-08-23%20at%204.25.55%20PM.png" width="650" height="450" class="center">
+
 ## E.	Classification of cells in G1, G2, an S phase
 1.	Cells with EdU content above EdU cutoff were categorized as being in the S-phase
 2.	The remaining cells were carried forward for further classification in G1/G2 phase
@@ -50,3 +53,5 @@ dg<sub>4</sub> = G2<sub>loc</sub>  + 2.2 * (G1<sub>loc</sub>  – G2<sub>loc</su
 2.	A kerned density estimate smoothing function was applied to the log transformed data (seabon.kdeplot).
 3.	Using the additive inverse of the smoothened data, the peak of the signal was identified. (scipy.signal.find_peaks). The corresponding location of the peak on the x-axis corresponded to the pH3 intensity cutoff above which cells were considered pH3 high positive. 
 4.	Cells were reclassified as M-phase cells if they passed the criterion in Step 3. If not, they retained their classification as evaluated in Step E4-5.
+
+<img src="https://github.com/datarail/DrugResponse/blob/master/python/Screen%20Shot%202021-08-23%20at%204.22.30%20PM.png" width="450" height="400" class="center">
